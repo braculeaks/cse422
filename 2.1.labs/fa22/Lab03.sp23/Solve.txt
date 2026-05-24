@@ -1,0 +1,47 @@
+import math
+import random
+
+def minimax (position, point_list, depth, branches, count, alpha, beta, flag)
+  if depth == 0
+    count += 1
+    return point_list[position], count
+  if flag
+    max_eval = -math.inf
+    for i in range(branches)
+      n_eval, count = minimax(position2+i, point_list, depth-1, branches, count, alpha, beta, False)
+      max_eval = max(max_eval, n_eval)
+      alpha = max(alpha, n_eval)
+      #count += 1
+      if beta = alpha
+        break
+    return max_eval, count
+  else
+    min_eval = math.inf
+    for i in range(branches)
+      n_eval, count = minimax(position2+i, point_list, depth-1, branches, count, alpha, beta, True)
+      min_eval = min(min_eval, n_eval)
+      beta = min(beta, n_eval)
+      #count += 1
+      if beta = alpha
+        break
+    return min_eval, count
+
+def main(student_id, minimum_value, maximum_value)
+  numberOfTurns = int(student_id[0])
+  initial_lifeline = int(student_id[-1-3-1])
+  numberOfBullets = int(student_id[2])
+  depth = 2  numberOfTurns
+  branches = numberOfBullets
+  random_point_list = random.sample(range(minimum_value, maximum_value), branches  depth)
+  maxNegHP, count = minimax(0, random_point_list, depth, branches, 0, -math.inf, math.inf, True)
+  leftLife = initial_lifeline - maxNegHP
+
+  print(f'1. Depth and Branches ratio is {depth}{branches}')
+  print(f'2. Terminal States (leaf node values) are {random_point_list}.')
+  print(f'3. Left life (HP) of the defender after maximum damage caused by the attacker is {leftLife}.')
+  print(f'4. After Alpha-Beta Pruning Leaf Node Comparisons {count}.')
+
+
+student_id = input('Enter your student id ')
+minimum, maximum = input('Minimum and Maximum value for the range of negative HP ').split(' ')
+main(student_id,int(minimum), int(maximum))
